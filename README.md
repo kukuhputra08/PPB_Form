@@ -1,16 +1,87 @@
-# form_assign3
+# 📱 Flutter Row Column Form App
 
-A new Flutter project.
+Aplikasi Flutter sederhana untuk menampilkan gambar dari internet dan menerima input jawaban dari pengguna menggunakan **Form** dan akan reset.
 
-## Getting Started
+<img width="414" height="928" alt="image" src="https://github.com/user-attachments/assets/b3ec4406-bddf-4797-bdb9-52ce02c0fa16" />
 
-This project is a starting point for a Flutter application.
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🧱 Struktur Widget
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+MaterialApp
+ └── Scaffold
+      ├── AppBar
+      └── Column
+           ├── Gambar (AspectRatio + Image.network)
+           ├── Pertanyaan
+           └── Form
+                ├── TextFormField
+                ├── Tombol Submit
+                └── Hasil Jawaban
+```
+
+---
+
+### Layout
+
+* `Column` → menyusun widget secara vertikal
+* `Container` → mengatur margin, padding, dan warna
+
+
+### 🧾 Form & Validasi
+
+Menggunakan:
+
+* `Form`
+* `GlobalKey<FormState>`
+* `TextFormField`
+
+---
+
+## 🔍 Alur Form
+
+```dart
+if (_formKey.currentState!.validate()) {
+  _formKey.currentState!.save();
+  _formKey.currentState!.reset();
+}
+```
+
+### Penjelasan:
+
+* `validate()` → cek apakah input valid
+* `save()` → simpan input ke variabel
+* `reset()` → kosongkan form setelah submit
+
+
+## Cara Menjalankan
+
+```bash
+flutter pub get
+flutter run
+```
+
+---
+
+
+## 🎯 Tujuan Pembelajaran
+
+Project ini membantu memahami:
+
+* Perbedaan `StatelessWidget` vs `StatefulWidget`
+* Cara kerja Form di Flutter
+* Validasi input user
+* Penggunaan layout dasar (Column, Container)
+* Menampilkan data secara dinamis
+
+---
+
+## 🧠 Catatan
+
+* `reset()` akan mengosongkan input setelah submit
+* Jika ingin input tetap ada, hapus `reset()`
+* Pastikan `TextFormField` selalu dibungkus dengan `Form`
+
+
